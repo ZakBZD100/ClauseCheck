@@ -1,0 +1,11 @@
+.git
+.gitignore
+**/__pycache__/
+frontend/node_modules/
+frontend/dist/
+.venv/
+tests/
+pieces/
+ANALYSE.md
+STYLE.md
+*.md
