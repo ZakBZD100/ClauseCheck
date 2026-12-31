@@ -1,14 +1,22 @@
-import re
+import io
 
-def decouper(texte):
-    blocs = re.split(r"\n\s*\n", texte.strip())
-    clauses=[]
-    for b in blocs:
-        b=b.strip()
-        if not b: continue
-        lignes = b.splitlines()
-        clauses.append( {"id": len(clauses)+1, "titre": lignes[0][:70], "texte": b} )
-    return clauses
+from extraction import decouper
+
+def extraire(nom, data):
+    # placeholder: la vraie extraction pdf arrive avec le module dedie
+    nom = (nom or "").lower()
+    if nom.endswith(".pdf"):
+        import pdfplumber
+        out=[]
+        with pdfplumber.open(io.BytesIO(data)) as pdf:
+            for p in pdf.pages:
+                out.append( p.extract_text() or "" )
+        return "\n".join(out)
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError:
+        return data.decode("latin-1", "ignore")
+
 
 def classer(clause):
     t = clause["texte"].lower()
