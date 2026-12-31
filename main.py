@@ -1,7 +1,6 @@
 from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
-from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -67,9 +66,6 @@ _dist = Path(__file__).parent / "frontend" / "dist"
 if _dist.is_dir():
     app.mount("/", StaticFiles(directory=str(_dist), html=True), name="front")
 else:
-    # dev sans build front : on garde l'ancienne page statique si presente
-    _old = Path(__file__).parent / "static" / "index.html"
-    if _old.is_file():
-        @app.get("/", response_class=HTMLResponse)
-        def home():
-            return _old.read_text(encoding="utf-8")
+    @app.get("/")
+    def pas_de_build():
+        return {"detail": "front non construit : cd frontend && npm install && npm run build"}
