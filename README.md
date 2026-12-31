@@ -1,4 +1,4 @@
-# ClauseCheck FR
+# ClauseCheck
 
 Analyse de contrats pour TPE et freelances, ancrée dans le droit français.
 

@@ -6,7 +6,7 @@ from pydantic import BaseModel
 
 import core
 
-app = FastAPI(title="ClauseCheck FR", version="0.1.0")
+app = FastAPI(title="ClauseCheck", version="0.1.0")
 
 AVERTISSEMENT = ("ClauseCheck est un outil d'aide à la lecture. "
                  "Il ne remplace pas un avocat et ne constitue pas un avis juridique.")
