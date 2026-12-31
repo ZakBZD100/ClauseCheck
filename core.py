@@ -1,4 +1,21 @@
+import io
 import re
+
+def extraire(nom, data):
+    # placeholder: la vraie extraction pdf arrive avec le module dedie
+    nom = (nom or "").lower()
+    if nom.endswith(".pdf"):
+        import pdfplumber
+        out=[]
+        with pdfplumber.open(io.BytesIO(data)) as pdf:
+            for p in pdf.pages:
+                out.append( p.extract_text() or "" )
+        return "\n".join(out)
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError:
+        return data.decode("latin-1", "ignore")
+
 
 def decouper(texte):
     blocs = re.split(r"\n\s*\n", texte.strip())
