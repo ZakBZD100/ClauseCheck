@@ -6,12 +6,44 @@ L'application surligne les clauses risquées d'un contrat, les explique simpleme
 
 ## Lancer
 
+Docker (un seul conteneur) :
+
+```bash
+docker compose up --build
+```
+
+Ou en local :
+
 ```bash
 pip install -r requirements.txt
+cd frontend && npm install && npm run build && cd ..
 uvicorn main:app --reload
 ```
 
-Ouvrir http://127.0.0.1:8000 — ou `docker compose up --build`.
+Ouvrir http://127.0.0.1:8000. Pour développer le front avec rechargement : `npm run dev` dans `frontend/` (Vite proxyfie `/analyze` vers le port 8000).
+
+## Endpoints
+
+- `POST /analyze` — corps JSON `{"texte": "..."}`
+- `POST /analyze/fichier` — multipart champ `fichier`, PDF ou TXT, 8 Mo max
+- `GET /api/health`
+
+## Structure
+
+```
+main.py       API FastAPI et service du front construit
+core.py       extraire / decouper / classer / expliquer
+frontend/     React + Vite (sources dans src/, build dans dist/)
+tests/        pytest
+Dockerfile    build multi-etapes node -> python
+```
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
 
 ## Workflow git
 
